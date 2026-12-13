@@ -3,6 +3,9 @@
 This is ClickUp dot net client library. It is not affiliated with or endorsed by
 ClickUp.
 
+The NuGet package ID is `Graphene.ClickUpApi`. Package publication runs only for
+`v*` tags and must precede a ClickUpTool release with the same date version.
+
 This project contains two generated Kiota clients because ClickUp's public API
 is currently split across versions:
 

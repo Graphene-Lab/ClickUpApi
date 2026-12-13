@@ -17,7 +17,7 @@ public static class ClickUpClientFactory
     /// </summary>
     public static ClickUpV2Client CreateV2(string accessToken, HttpClient? httpClient = null)
     {
-        return new ClickUpV2Client(CreateAdapter(accessToken, httpClient));
+        return new ClickUpV2Client(CreateRequestAdapter(accessToken, httpClient));
     }
 
     /// <summary>
@@ -25,10 +25,17 @@ public static class ClickUpClientFactory
     /// </summary>
     public static ClickUpV3Client CreateV3(string accessToken, HttpClient? httpClient = null)
     {
-        return new ClickUpV3Client(CreateAdapter(accessToken, httpClient));
+        return new ClickUpV3Client(CreateRequestAdapter(accessToken, httpClient));
     }
 
-    private static HttpClientRequestAdapter CreateAdapter(string accessToken, HttpClient? httpClient)
+    /// <summary>
+    /// Creates the authenticated Kiota request adapter used by both generated clients and
+    /// catalog-driven requests.
+    /// </summary>
+    /// <param name="accessToken">ClickUp personal token or OAuth access token.</param>
+    /// <param name="httpClient">Optional HTTP client whose timeout and handler should be used.</param>
+    /// <returns>An authenticated Kiota HTTP request adapter.</returns>
+    public static HttpClientRequestAdapter CreateRequestAdapter(string accessToken, HttpClient? httpClient = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(accessToken);
 

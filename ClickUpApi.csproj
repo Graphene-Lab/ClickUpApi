@@ -5,6 +5,14 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RootNamespace>ClickUpApi</RootNamespace>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <PackageId>Graphene.ClickUpApi</PackageId>
+    <Version>$([System.DateTime]::Now.ToString("1.yy.MM.dd"))</Version>
+    <Description>Kiota-generated .NET clients for ClickUp API v2 and the currently published v3 surface.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageRequireLicenseAcceptance>False</PackageRequireLicenseAcceptance>
+    <RepositoryUrl>https://github.com/Graphene-Lab/ClickUpApi</RepositoryUrl>
+    <PackageTags>clickup;api;kiota;client;project-management</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>
@@ -13,6 +21,15 @@
 
   <ItemGroup>
     <Compile Remove="tools\ClickUp.OpenApiPrep\**\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="NuGetPackageId" Value="Graphene.ClickUpApi" />
+    <AssemblyMetadata Include="NuGetPackageVersion" Value="$(Version)" />
+    <None Update="README.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
   </ItemGroup>
 
 </Project>
